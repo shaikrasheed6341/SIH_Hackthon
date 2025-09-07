@@ -3,6 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  
 }
 
 datasource db {
@@ -63,6 +64,50 @@ model BankingInfo {
   updatedAt   DateTime @updatedAt
 
   @@map("banking_info")
+}
+
+model DBTDiagnosticQuestion {
+  id          String   @id @default(cuid())
+  questionNumber Int   @unique
+  question    String
+  yesResponse String?  // What to show if user answers "Yes"
+  noResponse  String   // What to show if user answers "No"
+  nextQuestionNumber Int? // Next question number if "Yes" (null if last question)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("dbt_diagnostic_questions")
+}
+
+model DBTDiagnosticSession {
+  id          String   @id @default(cuid())
+  sessionId   String   @unique
+  currentQuestionNumber Int @default(1)
+  responses   Json     // Store all responses as JSON
+  isCompleted Boolean  @default(false)
+  finalDiagnosis String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("dbt_diagnostic_sessions")
+}
+
+model AadhaarDetails {
+  id              String   @id @default(cuid())
+  aadhaarNumber   String   @unique
+  name            String
+  dateOfBirth     String
+  mobileNumber    String
+  bankAccount     String?
+  isDBTEnabled    Boolean  @default(false)
+  bankName        String?
+  accountType     String?
+  seedingDate     DateTime?
+  lastUpdated     DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  @@map("aadhaar_details")
 }
 
 enum Role {

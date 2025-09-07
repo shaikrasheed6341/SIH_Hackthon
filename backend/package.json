@@ -5,12 +5,15 @@
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
-    "dev": "nodemon src/index.ts",
+    "dev": "nodemon --exec ts-node src/index.ts",
+    "simple": "node server.js",
     "build": "tsc",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
-    "prisma:seed": "ts-node prisma/seed.ts"
+    "prisma:seed": "ts-node prisma/seed.ts",
+    "prisma:seed-diagnostic": "ts-node prisma/seedDiagnostic.ts",
+    "prisma:seed-aadhaar": "ts-node prisma/seedAadhaar.ts"
   },
   "keywords": ["aadhaar", "dbt", "banking", "api", "express", "prisma"],
   "author": "",
